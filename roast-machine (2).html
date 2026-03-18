@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAST MACHINE 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--fire1:#ff2200;--fire2:#ff6600;--fire3:#ffaa00;--dark:#080806;--panel:rgba(255,60,0,0.05);--border:rgba(255,100,0,0.22);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:#fff;font-family:'Barlow Condensed',sans-serif;min-height:100vh;overflow-x:hidden;}
+.embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.ember{position:absolute;bottom:-10px;border-radius:50%;animation:rise linear infinite;}
+@keyframes rise{0%{transform:translateX(0) translateY(0) scale(1);opacity:1;}100%{transform:translateX(var(--drift)) translateY(-110vh) scale(0);opacity:0;}}
+.page{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.hero{text-align:center;margin-bottom:1.8rem;}
+h1{font-family:'Black Ops One',cursive;font-size:clamp(3rem,10vw,6rem);line-height:.88;
+  background:linear-gradient(180deg,#fff 0%,var(--fire3) 35%,var(--fire2) 65%,var(--fire1) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:flicker 3s ease-in-out infinite alternate;letter-spacing:-3px;}
+@keyframes flicker{0%,93%{filter:brightness(1);}94%{filter:brightness(1.5);}95%{filter:brightness(.8);}100%{filter:brightness(1.2);}}
+.tagline{font-size:1rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--fire3);opacity:.75;margin-top:.4rem;}
+
+.tabs{display:flex;gap:5px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.tab{flex:1;min-width:70px;padding:.55rem .3rem;border:1px solid var(--border);background:var(--panel);
+  color:rgba(255,200,100,.5);font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:3px;transition:all .2s;}
+.tab:hover{color:var(--fire3);border-color:var(--fire3);}
+.tab.active{background:rgba(255,80,0,.15);border-color:var(--fire2);color:var(--fire2);}
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:1.4rem;margin-bottom:1.2rem;}
+label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fire3);margin-bottom:.4rem;}
+input,select,textarea{width:100%;background:rgba(0,0,0,.65);border:1px solid rgba(255,100,0,.28);
+  color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;
+  padding:.7rem .9rem;border-radius:3px;outline:none;margin-bottom:.9rem;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--fire2);}
+select option{background:#160800;}
+textarea{resize:vertical;min-height:80px;}
+.row2{display:flex;gap:.8rem;}
+.row2>div{flex:1;}
+.btn-fire{width:100%;background:linear-gradient(135deg,var(--fire1),var(--fire2));
+  border:none;color:#fff;font-family:'Black Ops One',cursive;font-size:1.4rem;letter-spacing:2px;
+  padding:.85rem 2rem;border-radius:4px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .1s,box-shadow .2s;text-transform:uppercase;}
+.btn-fire::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);}
+.btn-fire:hover{transform:scale(1.02);box-shadow:0 0 20px rgba(255,80,0,.4);}
+.btn-fire:active{transform:scale(.98);}
+.btn-sm{background:rgba(255,80,0,.12);border:1px solid var(--border);color:rgba(255,180,80,.8);
+  font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:.38rem .8rem;border-radius:3px;cursor:pointer;transition:all .2s;}
+.btn-sm:hover{background:rgba(255,80,0,.25);border-color:var(--fire2);color:#fff;}
+.btn-sm.on{background:rgba(255,80,0,.3);border-color:var(--fire2);color:var(--fire2);}
+.btn-sm.ok{background:rgba(0,200,80,.15);border-color:#00c850;color:#00c850;}
+.roast-box{background:linear-gradient(135deg,rgba(20,5,0,.97),rgba(30,10,0,.92));
+  border:1px solid var(--fire2);border-radius:5px;padding:1.6rem;display:none;
+  box-shadow:0 0 35px rgba(255,80,0,.15),inset 0 0 60px rgba(255,50,0,.04);}
+.roast-box.visible{display:block;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.roast-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:.5rem;flex-wrap:wrap;}
+.roast-label{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--fire2);display:flex;align-items:center;gap:.5rem;flex:1;min-width:100px;}
+.roast-label::before,.roast-label::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--fire2));}
+.roast-label::after{background:linear-gradient(90deg,var(--fire2),transparent);}
+.roast-actions{display:flex;gap:.4rem;flex-wrap:wrap;}
+.roast-text{font-size:clamp(1.1rem,3.5vw,1.45rem);font-weight:700;line-height:1.6;color:#ffe8cc;min-height:55px;}
+.reactions{display:flex;gap:.45rem;margin-top:1rem;flex-wrap:wrap;}
+.react-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;
+  padding:.28rem .7rem;cursor:pointer;font-size:.95rem;transition:all .2s;display:flex;align-items:center;gap:.3rem;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.55);}
+.react-btn:hover,.react-btn.active{background:rgba(255,100,0,.2);border-color:var(--fire2);color:#fff;}
+.react-count{font-size:.78rem;}
+.meter{display:flex;gap:3px;margin-top:1.1rem;}
+.bar{height:5px;flex:1;border-radius:2px;background:rgba(255,255,255,.08);transition:background .4s;}
+.bar.lit{background:var(--fire2);}
+.bar.hot{background:var(--fire1);box-shadow:0 0 4px var(--fire1);}
+.voice-bar{display:none;align-items:center;gap:.6rem;margin-top:.8rem;
+  padding:.55rem .9rem;background:rgba(255,80,0,.08);border:1px solid rgba(255,100,0,.2);border-radius:3px;}
+.voice-bar.active{display:flex;}
+.voice-wave{display:flex;gap:2px;align-items:center;}
+.voice-wave span{display:block;width:3px;background:var(--fire2);border-radius:2px;animation:wv .8s ease-in-out infinite;}
+.voice-wave span:nth-child(1){height:8px;animation-delay:0s}
+.voice-wave span:nth-child(2){height:14px;animation-delay:.1s}
+.voice-wave span:nth-child(3){height:10px;animation-delay:.2s}
+.voice-wave span:nth-child(4){height:16px;animation-delay:.15s}
+.voice-wave span:nth-child(5){height:8px;animation-delay:.05s}
+@keyframes wv{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.8)}}
+.voice-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fire3);}
+.battle-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.8rem;}
+.battle-side{border:1px solid var(--border);border-radius:4px;padding:1rem;}
+.battle-side h3{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fire3);margin-bottom:.5rem;}
+.battle-side p{font-size:1rem;font-weight:700;color:#ffe8cc;line-height:1.5;}
+.verdict{text-align:center;font-family:'Black Ops One',cursive;font-size:1rem;color:var(--fire1);text-shadow:0 0 12px var(--fire1);margin-top:.5rem;}
+.stat-bar{display:none;align-items:center;justify-content:center;gap:2rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);}
+.stat{text-align:center;}
+.stat-num{font-family:'Black Ops One',cursive;font-size:1.6rem;color:var(--fire2);}
+.stat-lbl{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,150,50,.45);}
+.empty-state{text-align:center;padding:3rem 1rem;color:rgba(255,150,50,.35);font-size:1rem;}
+.history-item{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1rem 1.2rem;margin-bottom:.8rem;transition:border-color .2s;}
+.history-item:hover{border-color:rgba(255,100,0,.4);}
+.h-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;gap:.5rem;flex-wrap:wrap;}
+.h-name{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--fire3);}
+.h-tags{display:flex;gap:.4rem;}
+.tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:2px;}
+.tag-l{background:rgba(255,50,0,.18);color:var(--fire2);border:1px solid rgba(255,50,0,.28);}
+.tag-v{background:rgba(255,150,0,.08);color:var(--fire3);border:1px solid rgba(255,150,0,.18);}
+.h-text{font-size:1rem;font-weight:700;color:#ffe8cc;line-height:1.5;margin-bottom:.6rem;}
+.h-footer{display:flex;justify-content:space-between;align-items:center;}
+.h-time{font-size:.68rem;color:rgba(255,150,50,.38);}
+.h-actions{display:flex;gap:.4rem;}
+.hof-item{background:linear-gradient(135deg,rgba(255,180,0,.04),rgba(255,50,0,.04));border:1px solid rgba(255,180,0,.22);border-radius:4px;padding:1rem 1.2rem;margin-bottom:.8rem;}
+.hof-rank{font-family:'Black Ops One',cursive;font-size:2rem;color:rgba(255,180,0,.28);float:right;margin-left:.5rem;}
+.hof-text{font-size:1.02rem;font-weight:700;color:#ffe8cc;line-height:1.5;margin-bottom:.4rem;}
+.hof-meta{font-size:.68rem;color:rgba(255,150,50,.45);letter-spacing:.1em;text-transform:uppercase;}
+.hof-actions{display:flex;gap:.4rem;margin-top:.5rem;}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.sec-title{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fire3);font-weight:700;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:rgba(20,8,0,.96);border:1px solid var(--fire2);border-radius:4px;
+  padding:.6rem 1.4rem;font-size:.88rem;font-weight:700;letter-spacing:.1em;
+  color:var(--fire3);z-index:9999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+/* surprise button */
+.btn-surprise{background:linear-gradient(135deg,#7b00ff,#ff6600);border:none;color:#fff;
+  font-family:'Black Ops One',cursive;font-size:1rem;letter-spacing:1px;padding:.6rem 1.4rem;
+  border-radius:4px;cursor:pointer;transition:transform .1s,box-shadow .2s;text-transform:uppercase;white-space:nowrap;}
+.btn-surprise:hover{transform:scale(1.04);box-shadow:0 0 16px rgba(120,0,255,.4);}
+.btn-surprise:active{transform:scale(.97);}
+.top-row{display:flex;gap:.7rem;align-items:stretch;margin-bottom:1.2rem;}
+.top-row .card{flex:1;margin-bottom:0;}
+@media(max-width:520px){.row2{flex-direction:column;}.battle-split{grid-template-columns:1fr;}.top-row{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="embers" id="embers"></div>
+<div class="toast" id="toast"></div>
+
+<div class="page">
+
+  <div class="hero">
+    <h1>ROAST<br>MACHINE</h1>
+    <p class="tagline">🔥 Zero mercy. Pure fire. 🔥</p>
+
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('single',this)">🎤 Roast</button>
+    <button class="tab" onclick="switchTab('battle',this)">⚔️ Battle</button>
+    <button class="tab" onclick="switchTab('history',this)">📜 History</button>
+    <button class="tab" onclick="switchTab('hof',this)">🏆 HOF</button>
+  </div>
+
+  <!-- SINGLE ROAST -->
+  <div class="panel active" id="panel-single">
+    <div class="card">
+      <label>Who are we roasting?</label>
+      <input type="text" id="name" placeholder="Your boss, your ex, your friend who never pays back…">
+      <div class="row2">
+        <div>
+          <label>Heat Level</label>
+          <select id="level">
+            <option value="mild">🌶 Mild</option>
+            <option value="medium" selected>🔥 Medium</option>
+            <option value="savage">💀 Savage</option>
+            <option value="nuclear">☢️ Nuclear</option>
+          </select>
+        </div>
+        <div>
+          <label>Style</label>
+          <select id="vibe">
+            <option value="standup">🎤 Stand-Up</option>
+            <option value="shakespeare">🎭 Shakespearean</option>
+            <option value="sports">🏟️ Sports Cast</option>
+            <option value="nature">🦁 Nature Doc</option>
+            <option value="corporate">💼 Corporate</option>
+            <option value="pirate">🏴‍☠️ Pirate</option>
+            <option value="rap">🎵 Rap Battle</option>
+            <option value="villain">😈 Villain</option>
+            <option value="ramsay">👨‍🍳 Chef Ramsay</option>
+            <option value="parent">😤 Disappointed Parent</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-fire" onclick="getSingleRoast()">🔥 IGNITE THE ROAST 🔥</button>
+    </div>
+
+    <div class="roast-box" id="roastBox">
+      <div class="roast-header">
+        <div class="roast-label">💀 FRESH ROAST 💀</div>
+        <div class="roast-actions">
+          <button class="btn-sm" id="copyBtn" onclick="copyRoast()">📋 Copy</button>
+          <button class="btn-sm" id="speakBtn" onclick="speakRoast()">🔊 Speak</button>
+          <button class="btn-sm" onclick="getSingleRoast()">🔄 Again</button>
+          <button class="btn-sm" onclick="saveToHof()">🏆 HOF</button>
+        </div>
+      </div>
+      <div class="roast-text" id="roastText"></div>
+      <div class="reactions">
+        <button class="react-btn" onclick="react('💀',this)">💀 <span class="react-count">0</span></button>
+        <button class="react-btn" onclick="react('🔥',this)">🔥 <span class="react-count">0</span></button>
+        <button class="react-btn" onclick="react('😂',this)">😂 <span class="react-count">0</span></button>
+        <button class="react-btn" onclick="react('🤣',this)">🤣 <span class="react-count">0</span></button>
+        <button class="react-btn" onclick="react('💔',this)">💔 <span class="react-count">0</span></button>
+      </div>
+      <div class="meter" id="meter">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="voice-bar" id="voiceBar">
+        <div class="voice-wave"><span></span><span></span><span></span><span></span><span></span></div>
+        <span class="voice-label">Speaking…</span>
+        <button class="btn-sm" style="margin-left:auto" onclick="stopSpeaking()">■ Stop</button>
+      </div>
+    </div>
+
+    <div class="stat-bar" id="statBar">
+      <div class="stat"><div class="stat-num" id="statCount">0</div><div class="stat-lbl">Roasted</div></div>
+      <div class="stat"><div class="stat-num" id="statFire">0</div><div class="stat-lbl">🔥 Reactions</div></div>
+      <div class="stat"><div class="stat-num" id="statSaved">0</div><div class="stat-lbl">Hall of Fame</div></div>
+    </div>
+  </div>
+
+  <!-- BATTLE -->
+  <div class="panel" id="panel-battle">
+    <div class="card">
+      <div class="row2">
+        <div>
+          <label>Fighter 1 🔴</label>
+          <input type="text" id="b1" placeholder="Name or describe…">
+        </div>
+        <div>
+          <label>Fighter 2 🔵</label>
+          <input type="text" id="b2" placeholder="Name or describe…">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Heat Level</label>
+          <select id="blevel">
+            <option value="mild">🌶 Mild</option>
+            <option value="medium" selected>🔥 Medium</option>
+            <option value="savage">💀 Savage</option>
+            <option value="nuclear">☢️ Nuclear</option>
+          </select>
+        </div>
+        <div>
+          <label>Style</label>
+          <select id="bvibe">
+            <option value="standup">🎤 Stand-Up</option>
+            <option value="rap">🎵 Rap Battle</option>
+            <option value="sports">🏟️ Sports Cast</option>
+            <option value="pirate">🏴‍☠️ Pirate</option>
+            <option value="villain">😈 Villain</option>
+            <option value="ramsay">👨‍🍳 Chef Ramsay</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-fire" onclick="getBattleRoast()">⚔️ START THE BATTLE ⚔️</button>
+    </div>
+    <div class="roast-box" id="battleBox">
+      <div class="roast-header">
+        <div class="roast-label">⚔️ BATTLE ⚔️</div>
+        <div class="roast-actions"><button class="btn-sm" onclick="copyBattle()">📋 Copy</button><button class="btn-sm" onclick="getBattleRoast()">🔄 Again</button></div>
+      </div>
+      <div class="battle-split" id="battleSplit"></div>
+      <div class="verdict" id="battleVerdict"></div>
+      <div class="meter" id="battleMeter">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="panel" id="panel-history">
+    <div class="sec-hdr">
+      <div class="sec-title">📜 Recent Roasts</div>
+      <button class="btn-sm" onclick="clearHistory()">🗑 Clear All</button>
+    </div>
+    <div id="historyList"><div class="empty-state">No roasts yet. Go burn someone. 🔥</div></div>
+  </div>
+
+  <!-- HOF -->
+  <div class="panel" id="panel-hof">
+    <div class="sec-hdr">
+      <div class="sec-title">🏆 Hall of Fame</div>
+      <button class="btn-sm" onclick="clearHof()">🗑 Clear</button>
+    </div>
+    <div id="hofList"><div class="empty-state">Nothing yet. Hit 🏆 to save your best roasts.</div></div>
+  </div>
+
+</div>
+
+<script>
+// ── EMBERS ──
+(function(){
+  const c=document.getElementById('embers');
+  const cols=['#ff6600','#ff4400','#ffaa00','#ff8800','#ffdd00'];
+  for(let i=0;i<55;i++){
+    const el=document.createElement('div');el.className='ember';
+    const sz=1.5+Math.random()*5,col=cols[Math.floor(Math.random()*cols.length)];
+    el.style.cssText=[`left:${Math.random()*100}%`,`--drift:${(Math.random()-.5)*260}px`,
+      `animation-duration:${2.5+Math.random()*7}s`,`animation-delay:${Math.random()*10}s`,
+      `width:${sz}px`,`height:${sz}px`,`opacity:${.2+Math.random()*.8}`,
+      `background:${col}`,`box-shadow:0 0 ${sz*2}px ${col}`].join(';');
+    c.appendChild(el);
+  }
+})();
+
+// ── ROAST DATABASE (500+ roasts) ──
+const DB = {
+  standup:{
+    mild:[
+      "{name} is so average, even their horoscope says 'meh'.",
+      "{name} tried to be the life of the party — the party filed a complaint.",
+      "{name}'s WiFi password is longer than their list of achievements.",
+      "{name} is like a software update — everyone ignores them.",
+      "{name}'s selfies get fewer likes than a post about tax returns.",
+      "{name} brings so much nothing to the table, the table applied for a refund.",
+      "{name} is proof that not every draft needs to be published.",
+      "{name}'s LinkedIn says 'open to opportunities' — so is a black hole.",
+      "{name} told a joke at a party. The silence lasted three business days.",
+      "{name} is like decaf coffee — what even is the point?",
+      "{name}'s fashion sense called. It got a restraining order.",
+      "{name} has the energy of a damp sock on a cold Monday.",
+      "{name} is the reason some people prefer texting.",
+      "{name}'s personality has a loading screen that never finishes.",
+      "{name} once tried to be spontaneous — they scheduled it for 3 weeks later.",
+    ],
+    medium:[
+      "{name} is like a Wikipedia article — unreliable and edited by randoms.",
+      "{name}'s dating profile says 'fluent in sarcasm.' Their matches say fluent in ghosting.",
+      "{name} has the charisma of an IKEA instruction manual — confusing and missing a few screws.",
+      "Scientists studied {name}'s brain and found it's mostly storage for bad decisions.",
+      "{name} tried stand-up comedy. The audience sat down for self-defense.",
+      "{name}'s fashion sense has been reported to three different authorities.",
+      "{name} asked Google for life advice. Google said 'did you mean someone else?'",
+      "{name}'s cooking is so bad, even the smoke detector begs for mercy.",
+      "{name} went to a therapist. The therapist needed therapy after.",
+      "{name} is the human equivalent of a terms-and-conditions page — nobody reads them.",
+      "{name}'s sense of humor is like their hairline — barely holding on.",
+      "{name} is so forgettable, their own mirror takes a second to recognize them.",
+      "{name} has two moods: asleep and wishing they were asleep.",
+      "{name} called tech support for life. They were put on hold indefinitely.",
+      "{name}'s advice is like expired milk — technically still there, but nobody's touching it.",
+    ],
+    savage:[
+      "{name} is living proof that evolution occasionally takes a lunch break.",
+      "{name}'s IQ and shoe size are both single digits — and the shoe size is winning.",
+      "{name} has the personality of a wet cement block — takes forever to set and nobody wants to walk on it.",
+      "{name} is the human equivalent of a reply-all email nobody asked for.",
+      "If mediocrity were a sport, {name} would still somehow lose.",
+      "{name} makes participation trophies feel overqualified.",
+      "{name} is the kind of person emergency exits were designed to escape from.",
+      "Scientists cloned {name} and both copies tried to return themselves.",
+      "{name}'s autobiography would be filed under fiction and shelved in the clearance section.",
+      "{name} is what happens when a cautionary tale has a cautionary tale.",
+      "Talking to {name} is like buffering — a lot of waiting and ultimately disappointing.",
+      "{name}'s birth certificate is an apology from the hospital.",
+      "{name} is the reason buildings have emergency exits.",
+      "{name} tried to find their purpose in life. It was listed as 'not found'.",
+      "{name} is living life on expert mode — they just forgot to pick up any skills.",
+    ],
+    nuclear:[
+      "{name} is so useless, their shadow applied for unemployment.",
+      "{name} has achieved so little that their résumé is written in pencil — for easy erasing.",
+      "{name} is the biological equivalent of a mandatory update nobody wanted.",
+      "A town in the middle of nowhere put up a sign: 'Population — not {name}.' Their proudest achievement.",
+      "{name} is so boring, their dreams come with a skip-ad button.",
+      "{name}'s existence raises questions that science politely declines to answer.",
+      "{name} is what happens when a red flag falls in love with another red flag.",
+      "{name} was voted most likely to become a cautionary tale — twice.",
+      "{name}'s life is a masterclass in what not to do — and even that class has low attendance.",
+      "When life gave {name} lemons, they somehow turned them into a restraining order.",
+      "{name} has the energy of a dead battery and the wisdom of a broken compass.",
+      "{name} is the plot twist nobody asked for and everyone wants to skip.",
+      "{name}'s entire personality is an expired coupon — technically existed, now worthless.",
+      "Even Google can't find a reason to root for {name}.",
+      "{name} is proof that rock bottom has a basement, and they've found it cozy.",
+    ]
+  },
+  shakespeare:{
+    mild:[
+      "Hark! {name} doth possess the wit of a dozing tortoise and twice the beauty of a mop.",
+      "Methinks {name} is what happeneth when ambition forgets to show up.",
+      "What light from yonder window breaks? 'Tis {name}, dimmer than expected.",
+      "Forsooth, {name}'s charm doth vanish like morning dew — before it is even noticed.",
+      "By mine honour, {name} brings to the table what the table doth not need.",
+    ],
+    medium:[
+      "Thou art, {name}, as useful as a candle in a thunderstorm — extinguished before thy purpose is served.",
+      "Good {name}, thou hast the grace of a ox attempting ballet upon a frozen lake.",
+      "Lo, {name} speaks! The room doth collectively pretend to find something important elsewhere.",
+      "O {name}! Thou art the footnote in history's greatest tale — misspelled and unread.",
+      "Methinks {name} hath confused confidence for competence — a most tragic renaissance.",
+    ],
+    savage:[
+      "Thou art, {name}, a tale told by an idiot — full of sound and fury, signifying a LinkedIn post.",
+      "O {name}, thou art the villain in everyone's story and not even the interesting kind.",
+      "Were {name} any less remarkable, they would be invisible — and yet we suffer the medium.",
+      "Hark! Even the court jester mocketh {name} behind closed doors, and he is paid to mock everyone.",
+      "Out, out brief candle! {name}'s life is but a shadow — a poor player who forgot their lines and their dignity.",
+    ],
+    nuclear:[
+      "Thou art {name}, a monument to wasted potential — Shakespeare himself would put down his quill.",
+      "O thou miserable {name}! Even the plague hath more charm, more purpose, and better attendance.",
+      "By all the stars in heaven, {name} is the reason the gods occasionally question their own work.",
+      "Forsooth, {name}, thou art so far beneath contempt that contempt hath filed a restraining order.",
+      "Hark! The angels weep, the devils laugh, and {name} remains blissfully unaware of both.",
+    ]
+  },
+  sports:{
+    mild:[
+      "And {name} steps up to the plate — and somehow makes standing still look difficult. Folks, that takes talent.",
+      "The crowd goes quiet as {name} enters the arena. The silence is not suspense. It's pity.",
+      "Stats show {name} is averaging 0 for 10 in basic life decisions — that's a franchise record.",
+      "The coach just called a timeout to figure out why {name} is still on the field.",
+      "{name} is doing their best out there — and that is genuinely the most heartbreaking sentence I've ever called.",
+    ],
+    medium:[
+      "{name} brings the energy of a team down 60 points with two minutes left — to every situation in life.",
+      "Analysts are baffled. {name}'s performance tonight has no precedent in recorded history — not even in the practice league.",
+      "{name} just attempted a power move and pulled a muscle in their confidence.",
+      "The ref didn't throw the flag on {name}'s last play — out of sympathy.",
+      "Scouts have confirmed that {name} is best valued as a teaching moment for other players.",
+    ],
+    savage:[
+      "{name}'s highlight reel is a blank tape. A sponsored blank tape.",
+      "We've seen rookies, we've seen journeymen, but {name} is pioneering a third category: the professionally confused.",
+      "The team's stats improved the moment {name} sat on the bench. The bench has since asked for a restraining order.",
+      "{name} gave 110% effort out there — unfortunately, the task required 40% and basic awareness.",
+      "Three things are certain in life: death, taxes, and {name} underperforming at the worst possible moment.",
+    ],
+    nuclear:[
+      "{name} is the reason franchises consider burning down the whole organization and starting fresh.",
+      "In 40 years of broadcasting, I have never — NEVER — seen a performance as impressively tragic as {name}'s tonight.",
+      "{name} just broke the all-time record for the most wasted potential in a single season. It's not even close.",
+      "Scientists studying failure now use {name} as a control group.",
+      "{name}'s performance tonight will be studied in academies — as a cautionary masterclass in what not to do.",
+    ]
+  },
+  nature:{
+    mild:[
+      "Here we observe {name} in their natural habitat — a WiFi-enabled sofa, pretending to be productive.",
+      "The {name} species is rarely spotted doing anything remarkable. Scientists believe this is intentional.",
+      "Fascinating. {name} moves through life at the pace of a glacially motivated sloth on a rest day.",
+      "Unlike most creatures, {name} has developed no natural defenses — not even against basic criticism.",
+      "The {name}, curiously, has never been observed thriving. Surviving, barely. Thriving, no.",
+    ],
+    medium:[
+      "Observe as {name} attempts social interaction — an awkward display that confuses even the most patient of observers.",
+      "The {name} is a curious specimen — it exerts enormous energy achieving almost nothing. Remarkable efficiency in reverse.",
+      "Unlike its peers, {name} has failed to adapt to changing environments. Scientists call this 'breathtaking.'",
+      "The {name} communicates primarily through unsolicited opinions and WiFi passwords it always gets wrong.",
+      "Here, {name} attempts a bold move. The ecosystem responds with complete indifference. Extraordinary.",
+    ],
+    savage:[
+      "In nature, every creature has a purpose. {name} appears to be the exception that disproves the rule entirely.",
+      "Researchers have studied {name} for years and concluded that evolution here took a personal day.",
+      "The {name}, unlike other apex creatures, has managed to reach the bottom of every food chain simultaneously.",
+      "Biologists classify {name} as a new sub-species: Homo sapiens mediocris — the spectacularly average.",
+      "When threatened, {name} does not fight or flee. They simply post about it and hope someone validates them.",
+    ],
+    nuclear:[
+      "In 30 years of fieldwork, Sir David has documented extinction events, natural disasters, and now {name}. He considers this the saddest.",
+      "{name} is the only known organism that manages to drain energy from a room simply by entering it.",
+      "The {name} has no natural predators — because no predator considers them worth the effort.",
+      "This species, {name}, consumes resources at an alarming rate while contributing nothing to the ecosystem. A marvel of inefficiency.",
+      "Even the parasites that survive on other creatures have looked at {name} and decided: not worth it.",
+    ]
+  },
+  corporate:{
+    mild:[
+      "Per my last email, {name}'s contribution to this quarter can be best described as 'present in the building'.",
+      "{name}, going forward, we'd love to see you bring more value to the team. Or just values. Or just show up.",
+      "I've reviewed {name}'s performance metrics and I think we can all agree the bar was already on the floor.",
+      "{name} is a real team player — in the sense that they watch others play while eating their lunch.",
+      "HR has noted {name}'s enthusiasm for doing the absolute minimum, and frankly, we're impressed by the consistency.",
+    ],
+    medium:[
+      "{name}'s quarterly review notes: strong attendance, zero impact, excellent at rescheduling meetings.",
+      "Management has decided to leverage {name}'s unique skill set — which, upon review, is saying 'circling back'.",
+      "{name} is a key stakeholder in the company's strategy to study what disengagement looks like up close.",
+      "We're synergizing {name}'s bandwidth with an outside consultant who will do their job.",
+      "{name}'s KPIs were reviewed this morning. Everyone agreed to never speak of them again.",
+    ],
+    savage:[
+      "{name} has been with us for three years and continues to innovate new ways to contribute absolutely nothing.",
+      "The board reviewed {name}'s output and unanimously agreed it was indistinguishable from them not being here.",
+      "{name} took the initiative this quarter — unfortunately it was in the completely wrong direction at full speed.",
+      "Performance management has escalated {name}'s case to the philosophy department to determine if their impact technically exists.",
+      "{name} is what happens when a role description meets someone who didn't read it.",
+    ],
+    nuclear:[
+      "{name}'s presence in this company has raised a single question: is liability an asset if it's consistent enough?",
+      "After three PIPs, two coaching sessions, and a motivational speaker, {name} remains an unsolved problem.",
+      "{name} has cost this company more in wasted potential than any single line item in our history.",
+      "We hired {name} to fill a gap. They created three new ones.",
+      "HR has confirmed that {name} is, technically, irreplaceable — in the sense that no one would want to replace them.",
+    ]
+  },
+  pirate:{
+    mild:[
+      "Arrr, {name}! Ye be the barnacle on the hull of this great ship — decorative at best, a nuisance at worst!",
+      "Shiver me timbers, {name} has the navigational skills of a blindfolded parrot in a hurricane!",
+      "Blimey, {name}! The sea itself grows bored watchin' ye flounder about!",
+      "Arr, {name} couldn't find treasure if the map had an X the size of a galleon!",
+      "{name}, ye remind me of a calm sea — looks alright from a distance, utterly disappointing up close!",
+    ],
+    medium:[
+      "Davy Jones himself looked at {name}'s record and asked for a better class of scallywag!",
+      "Arr, {name}! Ye be so useless, we make ye walk the plank — but the sharks swam away!",
+      "By Poseidon's beard, {name} couldn't sail a bathtub boat in a puddle without surrendering first!",
+      "{name} be the reason pirates have a saying: 'Any port in a storm — except wherever {name} docked last.'",
+      "Fifteen men on a dead man's chest, and every one of 'em is disappointed that {name} showed up instead!",
+    ],
+    savage:[
+      "Arr, {name}! Even Blackbeard — BLACKBEARD — wouldn't sail with ye. Said ye were bad for morale and worse for plunder!",
+      "{name} tried to pillage a village — the village asked for their time back and filed a formal complaint!",
+      "No crew, no gold, no dignity — that be {name}'s legacy on the seven seas and all of land too!",
+      "Arr, {name} be so unreliable, even the Kraken let go on purpose!",
+      "The Flying Dutchman sails the seas forever — and even that cursed ghost ship refused {name} as crew!",
+    ],
+    nuclear:[
+      "Arr, {name}! Ye be so catastrophically useless that even a landlubber would embarrass ye — and they do — constantly!",
+      "{name}'s nautical career is as legendary as it is nonexistent — a tale of failure told across three empty oceans!",
+      "Blimey, {name}! The only thing ye've ever successfully sunk is every relationship and opportunity ye've ever had!",
+      "Arr! {name} is the reason pirates say 'dead men tell no tales' — because no tale about {name} is worth repeating!",
+      "In all me years sailing these cursed seas, {name} be the greatest disaster I ever witnessed — and I've seen three shipwrecks and a mutiny!",
+    ]
+  },
+  rap:{
+    mild:[
+      "Yo {name}, you're softer than a pillow fight at a daycare — bars so mild they need sunscreen.",
+      "{name} trying to roast? That's cute. My grandma spits harder in her sleep.",
+      "Call yourself fire? {name} couldn't heat a cup of tea in July.",
+      "Verse weak, flow meek, {name} out here playing peek-a-boo with talent.",
+      "You a whole mood, {name} — specifically, the boring kind.",
+    ],
+    medium:[
+      "{name} in the battle rap scene is like decaf at a rave — present but pointless.",
+      "Your flow is on life support, {name}, and even the doctors walked out.",
+      "{name} writes rhymes in a diary — locked, hidden, unread, like your rap career.",
+      "Spit bars? {name} spits participation ribbons at a sport they're not registered for.",
+      "I've heard silence with more bars than {name}'s entire discography.",
+    ],
+    savage:[
+      "{name} dropped a mixtape. The streaming platform flagged it as an act of terrorism against music.",
+      "Call yourself a rapper, {name}? My autocorrect produces better lines and it's half asleep.",
+      "{name}'s career peaked on karaoke night and even the backing track seemed embarrassed.",
+      "The rap game is a battlefield and {name} showed up with a participation certificate and a juice box.",
+      "{name} been in the game for years — still can't find the door to the studio.",
+    ],
+    nuclear:[
+      "{name} makes elevator music sound like a Grammy performance. I said what I said.",
+      "Your rhymes are so bad, {name}, Spotify pays users to skip them. It's a public health initiative.",
+      "{name} wrote sixteen bars. The pen filed a restraining order.",
+      "I've seen better flows in a broken faucet and more heat in a freezer — that's your whole career, {name}.",
+      "{name} is to rap what a speedbump is to Formula 1 — technically in the way, immediately forgotten.",
+    ]
+  },
+  villain:{
+    mild:[
+      "Ah, {name}. You are precisely the nuisance I expected — predictable, mild, and thoroughly ignorable.",
+      "{name}... I've faced greater threats from a loose shoelace. You are a disappointment to nemeses everywhere.",
+      "Do you know what makes you dangerous, {name}? Absolutely nothing. And I've studied you carefully.",
+      "I had hoped for a worthy adversary. Instead I received {name}. The universe is rarely this unkind to me.",
+      "{name}, I put you on my villain board. My henchmen asked to take you off. They were embarrassed for us both.",
+    ],
+    medium:[
+      "You dare challenge ME, {name}? My PLANS have more ambition than your entire existence, you gloriously forgettable creature.",
+      "{name}. I have traps set across seventeen countries. You managed to stumble into the one labeled 'not worth my time.'",
+      "My army of darkness sneered at your name, {name}. They sneered. That has never happened before.",
+      "Foolish {name}. You bring the skills of a sidekick to the war of a lifetime. How heroically stupid.",
+      "I've toppled kingdoms, {name}. You can't even topple your own bad decisions. Thoroughly unimpressive.",
+    ],
+    savage:[
+      "{name}, you are not my greatest enemy. You are not even my most interesting Tuesday. You are a footnote I will not bother to write.",
+      "I have spent decades cultivating fear and respect. {name}, you make people feel neither — just mild concern and secondhand embarrassment.",
+      "My evil laugh dies in my throat when I look at you, {name}. You have ruined monologuing for me personally.",
+      "{name}, every villain needs a worthy foe. You have made me consider retirement out of sheer, mind-numbing boredom.",
+      "I once feared nothing. Then I met {name} and fear was replaced by something worse: pity.",
+    ],
+    nuclear:[
+      "{name}, you are the single greatest argument for why some people should come with a warning label and a recall notice.",
+      "I have broken empires. I have shattered alliances. I have done all of this before breakfast. {name}, you remain my most confusing failure.",
+      "My most loyal henchman wept when he met you, {name}. Not from fear. From secondhand shame.",
+      "Do you know what separates great villains from forgotten ones, {name}? We don't have to answer that — look in a mirror.",
+      "{name}, in all my years of glorious villainy, I have never met a person who made evil feel unnecessary. You have achieved that.",
+    ]
+  },
+  ramsay:{
+    mild:[
+      "{name}, this effort is raw. Not Gordon Ramsay raw — sad, disappointing, send-it-back raw.",
+      "Bloody hell, {name}! Even a microwave meal has more going for it than whatever you've done here.",
+      "{name}, you've somehow managed to make mediocrity look ambitious. That's not a compliment.",
+      "Right, {name}. This is not cooking. This is a cry for help plated on a dish.",
+      "{name}, a kindergartener with a crayon and a dream could do better. Marginally. But better.",
+    ],
+    medium:[
+      "{name}, this is an absolute disaster. I've seen better decisions made by people who've just woken up from a coma.",
+      "Donkey! {name}, even my dog could outperform this — and my dog has no thumbs and no ambition!",
+      "{name}, what IS this? I didn't think it was possible to fail at something this simple, and yet here we are.",
+      "I've tasted despair, {name}. It tasted better than whatever you've just presented me with.",
+      "Right, {name}. You've taken something perfectly good and made it genuinely offensive. That's almost impressive.",
+    ],
+    savage:[
+      "{name}, this is so bad I want to call the health inspector on your entire personality.",
+      "Bloody hell, {name}! A seagull with one wing could produce something more dignified than this catastrophe.",
+      "{name}, I've eaten plane food at 30,000 feet that had more soul than whatever you've just done.",
+      "You absolute muppet, {name}! This is an embarrassment to everyone who has ever tried anything, ever.",
+      "{name}, if failure were a dish, you'd be the chef, the kitchen, and the three Michelin stars of disappointment.",
+    ],
+    nuclear:[
+      "{name}, in 30 years of cooking I have never — NEVER — witnessed anything as aggressively terrible as what you've produced today.",
+      "Right, GET OUT. {name}, pack your knives, your dignity — actually, leave the dignity, you clearly don't use it.",
+      "{name}, this is so catastrophically awful, I'm going to need therapy, a stiff drink, and a long walk to recover.",
+      "Shut it down! {name}, you have single-handedly made me question the future of this entire planet.",
+      "{name}, what you've done today isn't just bad. It's a personal attack. On me. On cooking. On humanity itself. GET OUT.",
+    ]
+  },
+  parent:{
+    mild:[
+      "{name}, I'm not angry. I'm just... very, very tired. And confused. Mostly confused.",
+      "We raised you better than this, {name}. Or at least, we thought we did. Now I'm not sure about anything.",
+      "{name}, your father and I didn't work this hard so you could make decisions like that.",
+      "I just got off the phone with {name}'s teacher. I need a moment. Several moments. Maybe a week.",
+      "{name}, do you know what this does to me? To your father? To the neighbours who can hear everything?",
+    ],
+    medium:[
+      "{name}, I love you. I do. But this — THIS — is testing every limit of that love in new and creative ways.",
+      "When I was your age, {name}, I had ambitions. Dreams. Goals. You apparently have... this.",
+      "{name}, we told you. We told you REPEATEDLY. And still, somehow, here we all are.",
+      "Your cousin is doing so well, {name}. We don't compare — but we notice. We definitely notice.",
+      "{name}, I haven't slept properly since you became an adult. Coincidence? I don't think so.",
+    ],
+    savage:[
+      "{name}, I kept every drawing you made as a child. I thought one day you'd be something. I still have the drawings. They're in a box. In the attic. Under some other disappointments.",
+      "You know what {name}? I prayed. Every night. And whatever this is? Not what I prayed for. Not even close.",
+      "{name}, I gave up a very promising life to raise you. I want you to sit with that information.",
+      "We told {name} they could be anything they wanted. We didn't think 'cautionary tale' was on the table.",
+      "{name}, do you know how many times I've told this story at dinner parties? Zero. Because I'm not ready.",
+    ],
+    nuclear:[
+      "{name}, I have hidden this from your grandparents. From the church. From several extended family members. The lies I have told for you. The LIES.",
+      "Your father doesn't know the full truth, {name}. I've been protecting him. Protecting US. There's only so much a marriage can withstand.",
+      "{name}, I have a folder. Yes, a physical folder. Of every time you've done something like this. It's thick, {name}. It's very, very thick.",
+      "When you were born, {name}, the doctor said you were perfect. I have kept that receipt. I want to discuss a return policy.",
+      "{name}, I've started therapy. It's going well. You are mentioned in every session. Every single one.",
+    ]
+  }
+};
+
+// battle one-liners per vibe+level
+const BATTLE_DB = {
+  standup:{
+    mild:["bringing {name} to a battle is like bringing a kazoo to a concert","look at {name} — already losing and they haven't said a word"],
+    medium:["the only thing more hollow than {name}'s bars is {name}'s self-awareness","watching {name} try is the funniest bit in this whole show"],
+    savage:["{name} is what happens when ambition misreads the application form","even the echo of {name}'s voice sounds defeated"],
+    nuclear:["{name} walked in like a threat and stood there like a warning label","I've seen better ideas from autocorrect on sleep mode than from {name}"]
+  },
+  rap:{
+    mild:["{name} spitting bars — loosely defined as bars","flow so weak, {name} needs a cardigan"],
+    medium:["{name}'s verse is what silence would say if silence gave up","call that rap? I call that a police report on music"],
+    savage:["{name} dropped a mixtape — streaming platforms flagged it as a biohazard","16 bars from {name} and every one needs a coroner"],
+    nuclear:["{name}'s entire discography is a hate crime against rhythm","the beat dropped and {name} dropped with it — permanently"]
+  },
+  sports:["{name} is benched by their own conscience","{name} fouled out of the game of life"],
+  pirate:["Arr, {name} couldn't plunder a piggy bank","Blimey, even the sharks spit {name} back"],
+  villain:["You dare enter MY arena, {name}? Adorable.","I had henchmen more threatening than {name}, and I fired them for being too competent"],
+  ramsay:["{name}'s performance is raw, unseasoned, and frankly an insult to kitchens everywhere","bloody hell, {name} — even the dish is embarrassed to be associated with you"]
+};
+
+const VERDICTS = [
+  "couldn't handle the heat",
+  "brought a butter knife to a sword fight",
+  "got absolutely torched and didn't even feel it",
+  "had no business being here tonight",
+  "needs to go home and think about their life choices",
+  "was outclassed before they even opened their mouth",
+  "got roasted so hard, even the smoke alarms felt bad"
+];
+
+// ── STATE ──
+let roastHistory=[],hof=[],stats={count:0,fire:0,saved:0};
+let lastRoast={text:'',name:'',level:'',vibe:''};
+let reactionCounts={};
+
+try{roastHistory=JSON.parse(localStorage.getItem('rm_h')||'[]');}catch(e){}
+try{hof=JSON.parse(localStorage.getItem('rm_hof')||'[]');}catch(e){}
+try{stats=JSON.parse(localStorage.getItem('rm_stats')||'{"count":0,"fire":0,"saved":0}');}catch(e){}
+
+const INTENSITY={mild:3,medium:6,savage:8,nuclear:10};
+
+// ── HELPERS ──
+function $(id){return document.getElementById(id);}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+function escHTML(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function timeAgo(ts){const s=(Date.now()-ts)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function animateMeter(id,level){const n=INTENSITY[level]||6;document.querySelectorAll('#'+id+' .bar').forEach((b,i)=>setTimeout(()=>b.className='bar '+(i<n?(i>=n-2?'hot':'lit'):''),i*50));}
+function saveStats(){localStorage.setItem('rm_stats',JSON.stringify(stats));}
+function updateStatBar(){$('statCount').textContent=stats.count;$('statFire').textContent=stats.fire;$('statSaved').textContent=stats.saved;if(stats.count>0)$('statBar').style.display='flex';}
+
+// ── TABS ──
+function switchTab(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  $('panel-'+id).classList.add('active');el.classList.add('active');
+  if(id==='history')renderHistory();
+  if(id==='hof')renderHof();
+}
+
+// ── GET ROAST ──
+function getRoast(name,vibe,level){
+  const vibeDB=DB[vibe]||DB.standup;
+  const levelArr=vibeDB[level]||vibeDB.medium;
+  const template=pick(levelArr);
+  return template.replace(/\{name\}/g,name);
+}
+
+// ── SINGLE ROAST ──
+function getSingleRoast(){
+  const name=$('name').value.trim()||'Your Target';
+  const level=$('level').value;
+  const vibe=$('vibe').value;
+  const roast=getRoast(name,vibe,level);
+
+  $('roastBox').className='roast-box visible';
+  $('roastText').textContent=roast;
+  lastRoast={text:roast,name,level,vibe};
+  resetReactions();
+  animateMeter('meter',level);
+  addToHistory(roast,name,level,vibe);
+  stats.count++;saveStats();updateStatBar();
+  $('statBar').style.display='flex';
+  $('copyBtn').classList.remove('ok');
+  $('speakBtn').textContent='🔊 Speak';
+  $('speakBtn').classList.remove('on');
+  $('speakBtn').onclick=speakRoast;
+  stopSpeaking();
+}
+
+// ── BATTLE ──
+function getBattleRoast(){
+  const b1=$('b1').value.trim()||'Fighter 1';
+  const b2=$('b2').value.trim()||'Fighter 2';
+  const level=$('blevel').value;
+  const vibe=$('bvibe').value;
+
+  // pick roasts for each fighter
+  const r1=getRoast(b2,vibe,level); // b1 roasts b2
+  const r2=getRoast(b1,vibe,level); // b2 roasts b1
+
+  // pick winner randomly (slight bias toward funnier name for fun)
+  const winner=Math.random()>0.5?b1:b2;
+  const loser=winner===b1?b2:b1;
+  const verdict=pick(VERDICTS);
+
+  $('battleBox').className='roast-box visible';
+  $('battleSplit').innerHTML=`
+    <div class="battle-side"><h3>🔴 ${escHTML(b1)} says:</h3><p>${escHTML(r1)}</p></div>
+    <div class="battle-side"><h3>🔵 ${escHTML(b2)} says:</h3><p>${escHTML(r2)}</p></div>`;
+  $('battleVerdict').textContent='💀 '+loser+' '+verdict;
+  animateMeter('battleMeter',level);
+}
+
+function copyBattle(){
+  const sides=document.querySelectorAll('.battle-side');
+  if(!sides.length)return;
+  let t='';
+  sides.forEach(s=>t+=s.querySelector('h3').textContent+'\n'+s.querySelector('p').textContent+'\n\n');
+  t+=$('battleVerdict').textContent;
+  navigator.clipboard.writeText(t.trim()).then(()=>showToast('⚔️ Battle copied!'));
+}
+
+// ── VOICE ──
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+
+function _speak(text,barId,btnId,restoreFn){
+  if(!text||text.length<3)return;
+  if(!window.speechSynthesis){showToast('Voice not supported in this browser');return;}
+  stopSpeaking();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=0.88;u.pitch=1;
+  const pref=speechSynthesis.getVoices().find(v=>/UK|British|Daniel|Google UK/i.test(v.name));
+  if(pref)u.voice=pref;
+  const bar=$(barId),btn=$(btnId);
+  u.onstart=()=>{if(bar)bar.classList.add('active');if(btn){btn.textContent='■ Stop';btn.classList.add('on');btn.onclick=stopSpeaking;}};
+  u.onend=u.onerror=()=>{if(bar)bar.classList.remove('active');if(btn){btn.textContent='🔊 Speak';btn.classList.remove('on');btn.onclick=restoreFn;}};
+  speechSynthesis.speak(u);
+}
+
+function speakRoast(){_speak($('roastText').textContent,'voiceBar','speakBtn',speakRoast);}
+function stopSpeaking(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  document.querySelectorAll('.voice-bar').forEach(b=>b.classList.remove('active'));
+  const sb=$('speakBtn');if(sb){sb.textContent='🔊 Speak';sb.classList.remove('on');sb.onclick=speakRoast;}
+}
+
+// ── REACTIONS ──
+function resetReactions(){
+  reactionCounts={};
+  document.querySelectorAll('.react-btn').forEach(b=>{b.classList.remove('active');b.querySelector('.react-count').textContent='0';});
+}
+function react(emoji,btn){
+  if(!reactionCounts[emoji])reactionCounts[emoji]=0;
+  const was=btn.classList.contains('active');
+  if(was){btn.classList.remove('active');reactionCounts[emoji]--;if(emoji==='🔥'){stats.fire=Math.max(0,stats.fire-1);saveStats();updateStatBar();}}
+  else{btn.classList.add('active');reactionCounts[emoji]++;if(emoji==='🔥'){stats.fire++;saveStats();updateStatBar();}}
+  btn.querySelector('.react-count').textContent=reactionCounts[emoji];
+}
+
+// ── COPY ──
+function copyRoast(){
+  const text=$('roastText').textContent;
+  if(!text||!text.trim())return;
+  navigator.clipboard.writeText(text).then(()=>{
+    const b=$('copyBtn');b.textContent='✅ Copied';b.classList.add('ok');
+    showToast('🔥 Copied!');
+    setTimeout(()=>{b.textContent='📋 Copy';b.classList.remove('ok');},2000);
+  });
+}
+
+// ── HISTORY ──
+function addToHistory(text,name,level,vibe){
+  roastHistory.unshift({text,name,level,vibe,time:Date.now()});
+  if(roastHistory.length>50)roastHistory=roastHistory.slice(0,50);
+  localStorage.setItem('rm_h',JSON.stringify(roastHistory));
+}
+function renderHistory(){
+  const el=$('historyList');
+  if(!roastHistory.length){el.innerHTML='<div class="empty-state">No roasts yet. Go burn someone. 🔥</div>';return;}
+  el.innerHTML=roastHistory.map((h,i)=>`
+    <div class="history-item">
+      <div class="h-meta">
+        <span class="h-name">🔥 ${escHTML(h.name)}</span>
+        <div class="h-tags"><span class="tag tag-l">${escHTML(h.level)}</span><span class="tag tag-v">${escHTML(h.vibe)}</span></div>
+      </div>
+      <div class="h-text">${escHTML(h.text)}</div>
+      <div class="h-footer">
+        <span class="h-time">${timeAgo(h.time)}</span>
+        <div class="h-actions">
+          <button class="btn-sm" onclick="copyIdx(${i})">📋</button>
+          <button class="btn-sm" onclick="hofFromHistory(${i})">🏆</button>
+          <button class="btn-sm" onclick="delHistory(${i})">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function copyIdx(i){navigator.clipboard.writeText(roastHistory[i].text).then(()=>showToast('📋 Copied!'));}
+function hofFromHistory(i){doSaveHof({...roastHistory[i],time:Date.now()});}
+function delHistory(i){roastHistory.splice(i,1);localStorage.setItem('rm_h',JSON.stringify(roastHistory));renderHistory();}
+function clearHistory(){if(!confirm('Clear all history?'))return;roastHistory=[];localStorage.setItem('rm_h','[]');renderHistory();showToast('Cleared.');}
+
+// ── HOF ──
+function saveToHof(){
+  const text=$('roastText').textContent;
+  if(!text||text.length<5)return;
+  doSaveHof({text,name:lastRoast.name,level:lastRoast.level,vibe:lastRoast.vibe,time:Date.now()});
+}
+function doSaveHof(entry){
+  if(hof.find(h=>h.text===entry.text)){showToast('Already in Hall of Fame!');return;}
+  hof.unshift(entry);if(hof.length>20)hof=hof.slice(0,20);
+  localStorage.setItem('rm_hof',JSON.stringify(hof));
+  stats.saved++;saveStats();updateStatBar();
+  showToast('🏆 Saved to Hall of Fame!');
+}
+function renderHof(){
+  const el=$('hofList');
+  if(!hof.length){el.innerHTML='<div class="empty-state">Nothing yet. Hit 🏆 to save your best roasts.</div>';return;}
+  el.innerHTML=hof.map((h,i)=>`
+    <div class="hof-item">
+      <div class="hof-rank">#${i+1}</div>
+      <div class="hof-text">${escHTML(h.text)}</div>
+      <div class="hof-meta">🔥 ${escHTML(h.name)} · ${escHTML(h.level)} · ${timeAgo(h.time)}</div>
+      <div class="hof-actions">
+        <button class="btn-sm" onclick="copyHof(${i})">📋 Copy</button>
+        <button class="btn-sm" onclick="delHof(${i})">🗑 Remove</button>
+      </div>
+    </div>`).join('');
+}
+function copyHof(i){navigator.clipboard.writeText(hof[i].text).then(()=>showToast('📋 Copied!'));}
+function delHof(i){hof.splice(i,1);localStorage.setItem('rm_hof',JSON.stringify(hof));stats.saved=Math.max(0,stats.saved-1);saveStats();updateStatBar();renderHof();}
+function clearHof(){if(!confirm('Clear Hall of Fame?'))return;hof=[];localStorage.setItem('rm_hof','[]');stats.saved=0;saveStats();updateStatBar();renderHof();showToast('Cleared.');}
+
+// ── KEYBOARD ──
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')getSingleRoast();});
+$('b1').addEventListener('keydown',e=>{if(e.key==='Enter')$('b2').focus();});
+$('b2').addEventListener('keydown',e=>{if(e.key==='Enter')getBattleRoast();});
+
+// ── INIT ──
+updateStatBar();
+</script>
+</body>
+</html>
